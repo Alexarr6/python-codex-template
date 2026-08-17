@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Workflow"
+  short_description: "Persist durable or high-risk tasks"
+  default_prompt: "Use $task-workflow to coordinate this durable software task."
