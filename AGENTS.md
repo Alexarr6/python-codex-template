@@ -2,10 +2,11 @@
 
 ## Start here
 
-- Read `README.md`, `pyproject.toml`, the nearest `AGENTS.md`, and only files relevant
+- Read the nearest `AGENTS.md`, README, project manifests and only files relevant
   to the task. Use `rg` and targeted reads; avoid generated files and broad tree dumps.
-- Use `uv` for environments, dependencies, locking, and commands. Treat `uv.lock` as
-  generated; change dependencies with `uv add` or `uv remove`.
+- Respect the project toolchain. In the Python template use `uv` for environments,
+  dependencies and commands, including `uv add` and `uv remove` for dependency
+  changes. Treat lockfiles as generated.
 
 ## Scope
 
@@ -31,9 +32,8 @@
 
 ## Documentation and dependencies
 
-- Determine installed versions from `pyproject.toml` and `uv.lock`. Consult Context7
-  for unfamiliar or version-sensitive libraries and APIs, then prefer official primary
-  sources. Do not invent APIs.
+- Use `$library-docs` to verify unfamiliar or version-sensitive APIs. Check installed
+  versions, lockfiles and official references. Context7 is optional.
 - Record research only when an active task exists. Use an ADR only for durable choices
   affecting architecture, compatibility, or public contracts.
 - New runtime dependencies require developer approval. Explicitly requested development
@@ -69,6 +69,7 @@
 ## Definition of done
 
 - Acceptance criteria pass and the diff contains no unrelated changes.
-- `uv lock --check`, pre-commit, mypy, and pytest pass.
+- All project checks pass. The Python template requires `uv lock --check`, pre-commit,
+  mypy and pytest. Recheck the diff after hooks.
 - Review findings are resolved or recorded. If a task record exists, it includes concise
   evidence, decisions, remaining risks, and final state.

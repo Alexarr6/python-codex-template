@@ -10,6 +10,11 @@ updated: YYYY-MM-DD
 
 Describe the observable outcome.
 
+# Working context
+
+- Checkout or workspace label, branch and starting revision.
+- Sole writer and uncommitted changes to preserve.
+
 # Acceptance criteria
 
 - [ ] Add a verifiable criterion.
@@ -54,5 +59,5 @@ Excluded:
 # Handoff
 
 - Final state.
-- Remaining work.
+- Next safe operation and any changes missing from another checkout.
 - Risks or checks not performed.

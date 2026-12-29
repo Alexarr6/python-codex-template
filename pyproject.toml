@@ -41,7 +41,7 @@ addopts = [
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "profiles/strict_safety"]
+files = ["src", "profiles/strict_safety", "tools"]
 pretty = true
 show_error_codes = true
 warn_unreachable = true

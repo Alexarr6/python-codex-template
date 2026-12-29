@@ -1,0 +1,4 @@
+interface:
+  display_name: "Library Docs"
+  short_description: "Verify APIs against resolved dependency versions"
+  default_prompt: "Use $library-docs to check the library behavior against the version this project uses."
