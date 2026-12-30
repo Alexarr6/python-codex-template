@@ -22,7 +22,3 @@ build/
 !.env.example
 *.key
 *.pem
-
-# Ephemeral task state
-tasks/active/*
-!tasks/active/.gitkeep

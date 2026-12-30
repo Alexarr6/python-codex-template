@@ -1,4 +1,4 @@
 interface:
   display_name: "Quality Gate"
-  short_description: "Verify Python changes before completion"
-  default_prompt: "Use $quality-gate to verify this Python change before completion."
+  short_description: "Verify changes with the project's own checks"
+  default_prompt: "Use $quality-gate to verify this change against the applicable project checks."

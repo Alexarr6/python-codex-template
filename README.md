@@ -5,16 +5,61 @@ instrucciones breves, un revisor, herramientas Python deterministas y CI. Los re
 persistentes y el guardrail estricto se activan solo cuando el proyecto o la tarea los
 justifican.
 
-## Puesta en marcha
+## Qué copiar
+
+| Situación | Opción |
+| --- | --- |
+| Proyecto Python nuevo | Usa el repositorio completo y sigue la puesta en marcha. |
+| Proyecto existente con sus propias herramientas | Exporta las instrucciones, el revisor y las cuatro skills del núcleo. |
+| Proyecto con interfaz web | Añade `--frontend` para diseño y revisión de accesibilidad. |
+| Consultas de bibliotecas mediante MCP | Añade `--context7` para llevarte el ejemplo de configuración inactivo. |
+
+## Exportar a otro proyecto
+
+Desde la raíz de esta plantilla, con Python 3.12 y sin instalar dependencias, revisa
+la vista previa. Repite el comando con `--apply` para crear los ficheros que faltan.
+
+```bash
+python3 tools/export_codex.py ../mi-proyecto
+python3 tools/export_codex.py ../mi-proyecto --apply
+```
+
+Puedes combinar las opciones. Por ejemplo, para un proyecto con interfaz web y el
+ejemplo de Context7:
+
+```bash
+python3 tools/export_codex.py ../mi-proyecto --frontend --context7
+python3 tools/export_codex.py ../mi-proyecto --frontend --context7 --apply
+```
+
+- El núcleo incluye `AGENTS.md`, `reviewer`, las skills de tareas, arquitectura,
+  documentación y verificación, y la estructura de tareas con su propio `.gitignore`.
+  La exportación usa una lista explícita de archivos. Deja fuera el paquete de ejemplo,
+  dependencias, CI, hooks, historial de tareas, credenciales y `.codex/config.toml`.
+- Si ya hay un `AGENTS.md`, se conserva. Integra a mano las reglas que necesites,
+  en especial el flujo de revisión y las comprobaciones del proyecto. Los ficheros
+  idénticos se omiten. Si otro fichero difiere, la comprobación previa detiene
+  la copia. Para comparar versiones, exporta a una carpeta nueva y revisa el diff.
+- Usa un destino de confianza, fuera de la plantilla y sin escritores simultáneos.
+  Se rechazan la raíz de tu carpeta personal y los perfiles de Context7 modificados.
+  Revisa siempre los archivos de origen antes de compartirlos.
+  Los ficheros se crean en modo exclusivo. Un error de escritura puede dejar una
+  copia parcial. Revisa el resultado y repite el comando tras corregir la causa.
+- Comprueba `git status --short` en el destino y abre una sesión nueva de Codex en
+  su raíz. Verifica que reconoce las skills y aplica los comandos de ese proyecto.
+  La exportación no configura un remoto ni modifica tus preferencias globales.
+
+## Puesta en marcha de la plantilla completa
 
 1. Instala `uv` y ejecuta `uv sync`.
 2. Instala los hooks con `uv run pre-commit install`.
 3. Revisa `.codex/`, `.agents/skills/` y cualquier MCP antes de marcar el repositorio
    como confiable.
-4. Si usas Context7, guarda su credencial fuera del repositorio; nunca la añadas a
-   `.codex/config.toml` ni a un archivo de tarea.
-5. Sustituye `codex_harness` por el nombre real del paquete cuando uses esta plantilla
-   para un proyecto nuevo.
+4. Si usas [Context7](profiles/context7/README.md), configura la conexión a nivel
+   de usuario. La plantilla y la CI funcionan sin ella.
+5. Cambia `codex-harness` en los metadatos de `pyproject.toml` y `codex_harness`
+   en la carpeta de `src/`, la ruta del wheel y `tests/test_package.py`.
+   Actualiza el bloqueo con `uv lock`, sincroniza el entorno y verifica el nuevo nombre.
 
 ## Flujo
 
@@ -32,8 +77,14 @@ principal -> explorer? -> plan -> worker? -> reviewer -> quality-gate -> cierre
   añadiría ruido al hilo principal.
 - El agente principal decide requisitos, arquitectura y plan.
 - El `worker` integrado puede implementar un alcance cerrado; no es obligatorio.
-- `reviewer` analiza el diff sin modificarlo.
-- `$quality-gate` ejecuta las comprobaciones finales.
+- `reviewer` recibe instrucciones para revisar sin editar. Los [subagentes de
+  Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents) heredan los
+  permisos de la sesión principal. Para imponer solo lectura, selecciona ese modo
+  en la sesión que realiza la revisión.
+- `$library-docs` contrasta las APIs con las versiones instaladas y las fuentes
+  oficiales. Puede consultar Context7 sin compartir código ni datos del proyecto.
+- `$quality-gate` ejecuta las comprobaciones finales y vuelve a revisar el diff
+  después de los hooks que pueden modificar archivos.
 - `$architecture-decision` compara estructuras y documenta decisiones arquitectónicas
   materiales sin imponer Hexagonal o DDD por defecto.
 
@@ -51,6 +102,7 @@ paralelismo de implementación, usa worktrees explícitos y revisados.
 | `tasks/active/` | Estado operativo local, ignorado por Git |
 | `tasks/records/` | Historial seleccionado y saneado |
 | `docs/adr/` | Decisiones arquitectónicas duraderas |
+| `profiles/context7/` | Ejemplo opcional de MCP remoto con credencial por entorno |
 | `profiles/strict_safety/` | Hook destructivo opcional para repositorios sensibles |
 
 ## Arquitectura Python

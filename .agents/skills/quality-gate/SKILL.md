@@ -1,13 +1,15 @@
 ---
 name: quality-gate
-description: Verify Python code changes before completion with the repository's locked Ruff, pre-commit, mypy, and pytest checks, then record exact evidence. Use after implementation and review, after fixes to review findings, or whenever Codex is about to claim a Python task is complete. Do not use as a substitute for focused tests during development.
+description: Verify a completed change against the repository's actual checks and acceptance criteria. Use after implementation, review or fixes, including in projects adopting this workflow without the Python scaffold.
 ---
 
 # Quality Gate
 
-1. Run focused tests while implementing, then inspect the final diff for unrelated
-   changes before starting the full gate.
-2. Run these commands in order from the repository root:
+1. Reproduce the acceptance criteria with focused checks during development.
+   Before final verification inspect project instructions, manifests, lockfiles,
+   CI and check definitions. Review unfamiliar scripts and hooks before running them.
+2. Inspect staged, unstaged and untracked files. Preserve any pre-existing user work.
+   In this Python template run the complete gate from the repository root in order:
 
    ```bash
    uv lock --check
@@ -16,12 +18,17 @@ description: Verify Python code changes before completion with the repository's 
    uv run --frozen pytest
    ```
 
-3. Fix root causes. Do not disable rules, loosen type checks, remove tests, update
-   snapshots, or change expected behavior merely to obtain a passing result.
-4. After a correction, rerun the affected focused check and then every later command
-   in the gate. Rerun the complete gate before completion.
-5. If a command cannot run, report the exact command, failure, affected assurance, and
-   next action. Put that evidence in the active task when one exists; otherwise include
-   it in the final summary or pull request. Never represent an unexecuted check as passing.
-6. Record concise command results in the active task when one exists. Declare completion
-   only when acceptance criteria, review findings, and the full gate are resolved.
+   In an adopting project, follow its documented gate and CI for the affected
+   workspaces. Keep all required checks. Do not assume it uses uv, add a missing
+   toolchain or run commands from unrelated projects. When UI behavior changes,
+   check the affected states, keyboard interaction and responsive layout if possible.
+3. Check `git status --short`, `git diff` and `git diff --cached` again after
+   auto-fixing hooks. Inspect new files explicitly. Include intended new files in
+   verification because pre-commit can skip untracked files. Review any automatic
+   edits and rerun checks on the final content.
+4. Fix root causes. Never suppress rules, weaken assertions, change expected outputs
+   or remove coverage merely to pass. Rerun the affected checks after a correction
+   and the complete required gate before closing.
+5. Report acceptance evidence, failed commands and checks that could not run with
+   their impact. Distinguish unavailable from inapplicable. Record this in the task
+   only if one exists. Never claim success for unexecuted checks.
